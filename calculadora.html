@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora da Reforma Tributária - Kristoferson Consultoria Fiscal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navegação -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>Kristoferson</h1>
+                <p>Consultoria Fiscal</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="origem.html">Origem da Reforma</a></li>
+                <li><a href="ibs-cbs.html">IBS e CBS</a></li>
+                <li><a href="imposto-seletivo.html">Imposto Seletivo</a></li>
+                <li><a href="regimes.html">Regimes Tributários</a></li>
+                <li><a href="calculadora.html" class="active">Calculadora</a></li>
+                <li><a href="universitarios.html">Para Universitários</a></li>
+                <li><a href="glossario.html">Glossário</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <section class="content-section">
+        <div class="container">
+            <h1>Calculadora da Reforma Tributária</h1>
+            <p class="intro-text">Use nossa calculadora interativa para simular o impacto da reforma tributária na sua empresa. Escolha seu regime tributário e veja como os impostos mudam.</p>
+
+            <!-- Calculadora -->
+            <section class="calculator-section">
+                <div class="calculator-container">
+                    <h2>Simule o Impacto da Reforma</h2>
+                    
+                    <!-- Inputs -->
+                    <div class="calculator-inputs">
+                        <div class="input-group">
+                            <label for="faturamento">Faturamento Anual (R$):</label>
+                            <input type="number" id="faturamento" placeholder="Ex: 1000000" value="1000000">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="regime">Regime Tributário:</label>
+                            <select id="regime">
+                                <option value="simples">Simples Nacional</option>
+                                <option value="presumido">Lucro Presumido</option>
+                                <option value="real">Lucro Real</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="setor">Setor da Empresa:</label>
+                            <select id="setor">
+                                <option value="comercio">Comércio</option>
+                                <option value="servicos">Serviços</option>
+                                <option value="industria">Indústria</option>
+                                <option value="agricultura">Agricultura</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="insumos">Custo de Insumos (% do faturamento):</label>
+                            <input type="number" id="insumos" placeholder="Ex: 50" value="50" min="0" max="100">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="exportacao">Percentual de Exportação (%):</label>
+                            <input type="number" id="exportacao" placeholder="Ex: 0" value="0" min="0" max="100">
+                        </div>
+
+                        <button onclick="calcularReforma()" class="btn btn-primary">Calcular Impacto</button>
+                    </div>
+
+                    <!-- Resultados -->
+                    <div id="resultados" class="calculator-results" style="display:none;">
+                        <h3>Resultados da Simulação</h3>
+                        
+                        <div class="results-grid">
+                            <div class="result-card">
+                                <h4>Sistema Anterior</h4>
+                                <div class="result-value" id="impostos-anterior">R$ 0,00</div>
+                                <p class="result-percentage" id="percentual-anterior">0%</p>
+                            </div>
+
+                            <div class="result-card">
+                                <h4>Sistema Novo</h4>
+                                <div class="result-value" id="impostos-novo">R$ 0,00</div>
+                                <p class="result-percentage" id="percentual-novo">0%</p>
+                            </div>
+
+                            <div class="result-card" id="card-diferenca">
+                                <h4>Diferença</h4>
+                                <div class="result-value" id="diferenca">R$ 0,00</div>
+                                <p class="result-percentage" id="percentual-diferenca">0%</p>
+                            </div>
+                        </div>
+
+                        <div class="results-breakdown">
+                            <h4>Detalhamento dos Impostos</h4>
+                            
+                            <div class="breakdown-section">
+                                <h5>Sistema Anterior</h5>
+                                <table id="tabela-anterior" class="breakdown-table">
+                                    <tr>
+                                        <td>IRPJ</td>
+                                        <td id="irpj-anterior">R$ 0,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CSLL</td>
+                                        <td id="csll-anterior">R$ 0,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PIS</td>
+                                        <td id="pis-anterior">R$ 0,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>COFINS</td>
+                                        <td id="cofins-anterior">R$ 0,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ICMS/ISS</td>
+                                        <td id="icms-anterior">R$ 0,00</td>
+                                    </tr>
+                                    <tr class="total-row">
+                                        <td><strong>Total</strong></td>
+                                        <td id="total-anterior"><strong>R$ 0,00</strong></td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div class="breakdown-section">
+                                <h5>Sistema Novo</h5>
+                                <table id="tabela-novo" class="breakdown-table">
+                                    <tr>
+                                        <td>IRPJ</td>
+                                        <td id="irpj-novo">R$ 0,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CSLL</td>
+                                        <td id="csll-novo">R$ 0,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CBS</td>
+                                        <td id="cbs-novo">R$ 0,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>IBS</td>
+                                        <td id="ibs-novo">R$ 0,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Imposto Seletivo</td>
+                                        <td id="seletivo-novo">R$ 0,00</td>
+                                    </tr>
+                                    <tr class="total-row">
+                                        <td><strong>Total</strong></td>
+                                        <td id="total-novo"><strong>R$ 0,00</strong></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="results-analysis">
+                            <h4>Análise e Recomendações</h4>
+                            <div id="analise-texto"></div>
+                        </div>
+
+                        <button onclick="limparCalculadora()" class="btn btn-secondary">Nova Simulação</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Educativa -->
+            <section class="content-block">
+                <h2>Como Usar a Calculadora</h2>
+                
+                <h3>Passo 1: Informações Básicas</h3>
+                <ul class="content-list">
+                    <li><strong>Faturamento Anual:</strong> Sua receita bruta anual em reais</li>
+                    <li><strong>Regime Tributário:</strong> Escolha o regime em que sua empresa se enquadra</li>
+                </ul>
+
+                <h3>Passo 2: Dados Específicos</h3>
+                <ul class="content-list">
+                    <li><strong>Setor:</strong> Escolha o setor para cálculos mais precisos</li>
+                    <li><strong>Custo de Insumos:</strong> Percentual do faturamento gasto em insumos</li>
+                    <li><strong>Exportação:</strong> Se sua empresa exporta, indique o percentual</li>
+                </ul>
+
+                <h3>Passo 3: Análise dos Resultados</h3>
+                <p>A calculadora mostrará:</p>
+                <ul class="content-list">
+                    <li>Total de impostos no sistema anterior</li>
+                    <li>Total de impostos no sistema novo</li>
+                    <li>Diferença e impacto percentual</li>
+                    <li>Detalhamento de cada imposto</li>
+                    <li>Recomendações personalizadas</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h4>Importante</h4>
+                    <p>Esta calculadora fornece uma estimativa educacional. Para análise fiscal precisa e planejamento tributário, consulte um profissional contábil especializado.</p>
+                </div>
+            </section>
+
+            <!-- Seção de Simulações Pré-configuradas -->
+            <section class="content-block">
+                <h2>Simulações Pré-configuradas</h2>
+                <p>Clique em um dos cenários abaixo para ver simulações pré-configuradas:</p>
+
+                <div class="scenarios-grid">
+                    <div class="scenario-card" onclick="simularCenario('pequeno-comercio')">
+                        <h4>Pequeno Comércio</h4>
+                        <p>Faturamento: R$ 500 mil</p>
+                        <p>Regime: Simples Nacional</p>
+                        <button class="btn btn-small">Simular</button>
+                    </div>
+
+                    <div class="scenario-card" onclick="simularCenario('prestador-servicos')">
+                        <h4>Prestador de Serviços</h4>
+                        <p>Faturamento: R$ 1 milhão</p>
+                        <p>Regime: Lucro Presumido</p>
+                        <button class="btn btn-small">Simular</button>
+                    </div>
+
+                    <div class="scenario-card" onclick="simularCenario('industria')">
+                        <h4>Indústria</h4>
+                        <p>Faturamento: R$ 10 milhões</p>
+                        <p>Regime: Lucro Real</p>
+                        <button class="btn btn-small">Simular</button>
+                    </div>
+
+                    <div class="scenario-card" onclick="simularCenario('exportador')">
+                        <h4>Exportador</h4>
+                        <p>Faturamento: R$ 5 milhões</p>
+                        <p>Regime: Lucro Real</p>
+                        <button class="btn btn-small">Simular</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="content-block cta-block">
+                <h2>Próximo Passo</h2>
+                <p>Explore mais conteúdo sobre a reforma tributária:</p>
+                <div class="cta-buttons">
+                    <a href="regimes.html" class="btn btn-primary">Ver Impacto por Regime</a>
+                    <a href="universitarios.html" class="btn btn-secondary">Para Universitários</a>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Kristoferson Consultoria Fiscal</h4>
+                    <p>Especialista em Reforma Tributária e Consultoria Fiscal para empresas e profissionais.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="origem.html">Origem da Reforma</a></li>
+                        <li><a href="ibs-cbs.html">IBS e CBS</a></li>
+                        <li><a href="regimes.html">Regimes Tributários</a></li>
+                        <li><a href="calculadora.html">Calculadora</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li><a href="universitarios.html">Para Universitários</a></li>
+                        <li><a href="glossario.html">Glossário Tributário</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Kristoferson Consultoria Fiscal. Todos os direitos reservados.</p>
+                <p>Informações educacionais. Consulte um profissional para orientação fiscal específica.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
